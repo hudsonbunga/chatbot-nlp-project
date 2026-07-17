@@ -1,0 +1,6 @@
+colsample_bytree: 1.0
+gamma: 0.1
+learning_rate: 0.01
+max_depth: 4
+n_estimators: 250
+subsample: 0.6

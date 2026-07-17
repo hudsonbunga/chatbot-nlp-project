@@ -1,0 +1,75 @@
+{
+    "train_samples": 960,
+    "test_samples": 240,
+    "training_duration_seconds": 1.6635770797729492,
+    "classes": [
+        "account_closure",
+        "delivery_status",
+        "human_agent",
+        "password_reset",
+        "payment_issue",
+        "product_query",
+        "refund_request"
+    ],
+    "accuracy": 0.9958333333333333,
+    "macro_f1": 0.9863422962014512,
+    "weighted_f1": 0.9960129463650591,
+    "classification_report": {
+        "account_closure": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11.0
+        },
+        "delivery_status": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 32.0
+        },
+        "human_agent": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1-score": 0.9090909090909091,
+            "support": 5.0
+        },
+        "password_reset": {
+            "precision": 1.0,
+            "recall": 0.9906542056074766,
+            "f1-score": 0.9953051643192489,
+            "support": 107.0
+        },
+        "payment_issue": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 31.0
+        },
+        "product_query": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 7.0
+        },
+        "refund_request": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 47.0
+        },
+        "accuracy": 0.9958333333333333,
+        "macro avg": {
+            "precision": 0.9761904761904763,
+            "recall": 0.9986648865153539,
+            "f1-score": 0.9863422962014512,
+            "support": 240.0
+        },
+        "weighted avg": {
+            "precision": 0.9965277777777778,
+            "recall": 0.9958333333333333,
+            "f1-score": 0.9960129463650591,
+            "support": 240.0
+        }
+    },
+    "model_serialization_path": "/workspace/models/xgb_intent_model.json"
+}

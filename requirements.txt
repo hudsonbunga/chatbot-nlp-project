@@ -1,0 +1,40 @@
+# ==============================================================================
+# PINNACLE LABS - CUSTOMER SUPPORT CHATBOT DEPENDENCIES
+# ==============================================================================
+
+# Core & Data Science Base
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+joblib>=1.3.0
+pyyaml>=6.0.1
+
+# Natural Language Processing & Deep Learning Features
+sentence-transformers>=2.5.0
+huggingface-hub>=0.20.0
+
+# Gradient Boosting Model Development
+xgboost>=2.0.0
+
+# Hyperparameter Tuning
+optuna>=3.5.0
+
+# Model Explainability (XAI)
+lime>=0.2.0.1
+
+# Experiment Tracking
+mlflow>=2.11.0
+
+# Data & Model Versioning
+dvc>=3.45.0
+
+# Testing
+pytest>=8.0.0
+
+# API Development
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.6.0
+
+# Model Monitoring & Drift Detection
+evidently>=0.4.15

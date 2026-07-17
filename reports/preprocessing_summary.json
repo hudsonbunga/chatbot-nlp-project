@@ -1,0 +1,6 @@
+{
+    "train_size": 968,
+    "test_size": 242,
+    "vocab_size": 242,
+    "pipeline_path": "/workspace/models/preprocessing_pipeline.joblib"
+}

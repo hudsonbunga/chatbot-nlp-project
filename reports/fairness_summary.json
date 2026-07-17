@@ -1,0 +1,53 @@
+{
+    "privileged_group": "Standard",
+    "subgroup_metrics": {
+        "Standard": {
+            "sample_count": 244,
+            "accuracy": 0.8811475409836066,
+            "macro_f1": 0.7163812437217574,
+            "weighted_f1": 0.9000575666744328,
+            "avg_confidence": 0.869033694267273,
+            "equal_opportunity_recall": {
+                "account_closure": 0.35,
+                "delivery_status": 0.31666666666666665,
+                "human_agent": 1.0,
+                "password_reset": 1.0,
+                "payment_issue": 0.3333333333333333,
+                "product_query": 0.25,
+                "refund_request": 1.0
+            }
+        },
+        "Informal_Dialect": {
+            "sample_count": 156,
+            "accuracy": 0.47435897435897434,
+            "macro_f1": 0.46443794909268055,
+            "weighted_f1": 0.43150097274138194,
+            "avg_confidence": 0.5259121656417847,
+            "equal_opportunity_recall": {
+                "account_closure": 0.3,
+                "delivery_status": 1.0,
+                "human_agent": 1.0,
+                "password_reset": 0.0,
+                "payment_issue": 1.0,
+                "product_query": 0.0,
+                "refund_request": 1.0
+            }
+        }
+    },
+    "fairness_disparities": {
+        "Informal_Dialect": {
+            "disparate_impact_f1_ratio": 0.6483111506821599,
+            "demographic_confidence_parity_difference": 0.3431215286254883,
+            "accuracy_difference": 0.40678856662463225,
+            "equal_opportunity_recall_difference": {
+                "account_closure": 0.04999999999999999,
+                "delivery_status": -0.6833333333333333,
+                "human_agent": 0.0,
+                "password_reset": 1.0,
+                "payment_issue": -0.6666666666666667,
+                "product_query": 0.25,
+                "refund_request": 0.0
+            }
+        }
+    }
+}

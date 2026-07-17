@@ -1,0 +1,14 @@
+{
+    "health_check_status": "healthy",
+    "active_model_version": "v1.0.0",
+    "test_suite_status": "success",
+    "tests_executed": [
+        "test_health_route",
+        "test_high_confidence_inference",
+        "test_low_confidence_fallback",
+        "test_schema_empty_string_rejection",
+        "test_schema_max_character_rejection",
+        "test_vector_batch_inference"
+    ],
+    "api_base_url": "http://localhost:8000"
+}

@@ -1,0 +1,10 @@
+{
+    "total_records": 1200,
+    "missing_text_nan_count": 0,
+    "missing_text_empty_string_count": 11,
+    "total_invalid_text_count": 11,
+    "invalid_text_percentage": 0.9166666666666666,
+    "missing_target_count": 0,
+    "duplicate_text_count": 1085,
+    "duplicate_text_percentage": 90.41666666666667
+}

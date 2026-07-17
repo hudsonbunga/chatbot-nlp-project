@@ -1,0 +1,18 @@
+{
+    "deployment_phase": "Phase 17",
+    "target_platform": "AWS EC2",
+    "ami_operating_system": "Ubuntu 22.04 LTS (HVM)",
+    "container_registry_uri": "ghcr.io/hudson-paul-bunga/chatbot-nlp-api:latest",
+    "deployment_script_path": "/workspace/deployment/deploy.sh",
+    "configuration_guide_path": "/workspace/configs/deployment_guide.md",
+    "docker_compose_config_v2": {
+        "ports": ["8000:8000"],
+        "restart_policy": "unless-stopped",
+        "volumes_mapped": ["./models:/app/models"]
+    },
+    "security_firewall_rules_asserted": [
+        "Port 22 SSH restricted to Administrator IP",
+        "Port 8000 Custom TCP exposed to Public Client Intercepts",
+        "All other unused system ports tightly dropped"
+    ]
+}

@@ -1,0 +1,61 @@
+# ==========================================
+# PINNACLE LABS - CUSTOMER SUPPORT CHATBOT
+# ==========================================
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+bin/
+lib/
+share/
+
+# Python caching & bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Data & Models (tracked with DVC instead of Git)
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+
+models/*
+!models/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+
+# MLflow SQLite DB & Local Runs
+mlflow.db
+mlruns/
+.mlflow/
+
+# Evidently Reports (save generated HTML models here, ignore from Git)
+reports/monitoring/*.html
+!reports/monitoring/.gitkeep
+reports/figures/*.html
+!reports/figures/.gitkeep
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# DVC local configs
+.dvc/config.local
+.dvc/tmp/
+.dvc/cache/

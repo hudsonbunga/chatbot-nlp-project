@@ -1,0 +1,37 @@
+{
+    "pipeline_name": "Chatbot NLP API CI/CD Pipeline",
+    "triggers": {
+        "push": ["main"],
+        "pull_request": ["main"]
+    },
+    "permissions_declared": {
+        "contents": "read",
+        "packages": "write"
+    },
+    "stages": [
+        {
+            "job_id": "code-quality",
+            "name": "Code Quality (Linting & Formatting)",
+            "runner": "ubuntu-latest",
+            "tools": ["ruff", "black"],
+            "description": "Validates style checks, PEP8 conformity, and syntax patterns before spinning heavy execution runners."
+        },
+        {
+            "job_id": "testing",
+            "name": "Automated Testing Suite",
+            "runner": "ubuntu-latest",
+            "needs": "code-quality",
+            "tools": ["unittest", "libgomp1"],
+            "description": "Seeds mock test databases, dynamically loads Production registries, and asserts 10 out of 10 structural unit, integration, and behavioral test points."
+        },
+        {
+            "job_id": "docker-build",
+            "name": "Containerization & Registry Push",
+            "runner": "ubuntu-latest",
+            "needs": "testing",
+            "condition": "push on main branch only",
+            "registry": "ghcr.io",
+            "description": "Builds our multi-stage, non-root, slim Docker image using Buildx layer caching and publishes it securely to the GitHub Container Registry."
+        }
+    ]
+}

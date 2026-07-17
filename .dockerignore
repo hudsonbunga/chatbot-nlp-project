@@ -1,0 +1,40 @@
+# Git configurations
+.git
+.gitignore
+.github
+
+# Virtual environments and dependencies cache
+venv/
+.venv/
+env/
+ENV/
+
+# Python caching and local compiled artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local data and workspace logs
+.dvc/
+*.dvc
+.dvcignore
+data/raw/
+data/interim/
+data/processed/
+data/external/
+notebooks/
+scratch/
+reports/
+tests/
+mlflow.db
+mlruns/
+.env
+
+# Exclude docker-compose and docker configurations from active image context
+docker-compose.yml
+Dockerfile
+.dockerignore

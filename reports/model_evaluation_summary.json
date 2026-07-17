@@ -1,0 +1,212 @@
+{
+    "metrics": {
+        "accuracy": 0.9916666666666667,
+        "macro_f1": 0.9748427672955975,
+        "weighted_f1": 0.9923218029350104,
+        "classification_report": {
+            "account_closure": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 11.0
+            },
+            "delivery_status": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 32.0
+            },
+            "human_agent": {
+                "precision": 0.7142857142857143,
+                "recall": 1.0,
+                "f1-score": 0.8333333333333334,
+                "support": 5.0
+            },
+            "password_reset": {
+                "precision": 1.0,
+                "recall": 0.9813084112149533,
+                "f1-score": 0.9905660377358491,
+                "support": 107.0
+            },
+            "payment_issue": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 31.0
+            },
+            "product_query": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 7.0
+            },
+            "refund_request": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1-score": 1.0,
+                "support": 47.0
+            },
+            "accuracy": 0.9916666666666667,
+            "macro avg": {
+                "precision": 0.9591836734693878,
+                "recall": 0.9973297730307076,
+                "f1-score": 0.9748427672955975,
+                "support": 240.0
+            },
+            "weighted avg": {
+                "precision": 0.994047619047619,
+                "recall": 0.9916666666666667,
+                "f1-score": 0.9923218029350104,
+                "support": 240.0
+            }
+        }
+    },
+    "auc_metrics": {
+        "macro_roc_auc": 1.0,
+        "macro_pr_auc": 1.0,
+        "per_class_roc_auc": {
+            "account_closure": 1.0,
+            "delivery_status": 1.0,
+            "human_agent": 1.0,
+            "password_reset": 1.0,
+            "payment_issue": 1.0,
+            "product_query": 1.0,
+            "refund_request": 1.0
+        },
+        "per_class_pr_auc": {
+            "account_closure": 1.0,
+            "delivery_status": 1.0,
+            "human_agent": 1.0,
+            "password_reset": 1.0,
+            "payment_issue": 1.0,
+            "product_query": 1.0,
+            "refund_request": 1.0
+        }
+    },
+    "threshold_tuning": {
+        "best_operating_threshold": 0.0,
+        "target_deflection_accuracy_bound": 0.95,
+        "tuning_curves": [
+            {
+                "threshold": 0.0,
+                "deflection_rate": 1.0,
+                "escalation_rate": 0.0,
+                "deflection_accuracy": 0.9916666666666667
+            },
+            {
+                "threshold": 0.05,
+                "deflection_rate": 1.0,
+                "escalation_rate": 0.0,
+                "deflection_accuracy": 0.9916666666666667
+            },
+            {
+                "threshold": 0.1,
+                "deflection_rate": 1.0,
+                "escalation_rate": 0.0,
+                "deflection_accuracy": 0.9916666666666667
+            },
+            {
+                "threshold": 0.15000000000000002,
+                "deflection_rate": 1.0,
+                "escalation_rate": 0.0,
+                "deflection_accuracy": 0.9916666666666667
+            },
+            {
+                "threshold": 0.2,
+                "deflection_rate": 1.0,
+                "escalation_rate": 0.0,
+                "deflection_accuracy": 0.9916666666666667
+            },
+            {
+                "threshold": 0.25,
+                "deflection_rate": 1.0,
+                "escalation_rate": 0.0,
+                "deflection_accuracy": 0.9916666666666667
+            },
+            {
+                "threshold": 0.30000000000000004,
+                "deflection_rate": 1.0,
+                "escalation_rate": 0.0,
+                "deflection_accuracy": 0.9916666666666667
+            },
+            {
+                "threshold": 0.35000000000000003,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.4,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.45,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.5,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.55,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.6000000000000001,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.65,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.7000000000000001,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.75,
+                "deflection_rate": 0.9916666666666667,
+                "escalation_rate": 0.008333333333333333,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.8,
+                "deflection_rate": 0.9791666666666666,
+                "escalation_rate": 0.020833333333333332,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.8500000000000001,
+                "deflection_rate": 0.975,
+                "escalation_rate": 0.025,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.9,
+                "deflection_rate": 0.0,
+                "escalation_rate": 1.0,
+                "deflection_accuracy": 1.0
+            },
+            {
+                "threshold": 0.9500000000000001,
+                "deflection_rate": 0.0,
+                "escalation_rate": 1.0,
+                "deflection_accuracy": 1.0
+            }
+        ]
+    }
+}
