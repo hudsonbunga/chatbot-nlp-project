@@ -1,0 +1,92 @@
+<h1 id="customer-support-intent-classifier-directors-script">Customer
+Support Intent Classifier: Director’s Script</h1>
+<p><em>This script is designed for you to record your screen FIRST, and
+then record your voice over it later. Follow the “ACTION” steps to shoot
+your video, and read the “VOICEOVER” steps into your
+microphone.</em></p>
+<hr />
+<h2 id="scene-1-introduction-000---015">🕒 Scene 1: Introduction (0:00 -
+0:15)</h2>
+<p><strong>🎥 ACTION (What to do on screen):</strong> 1. Open your
+browser and go to your GitHub repository
+(<code>https://github.com/hudsonbunga/chatbot-nlp-project</code>). 2.
+Scroll down slightly so the <strong>Architecture Diagram</strong> in
+your <code>README.md</code> is clearly visible on the screen. 3. Move
+your mouse slightly over the diagram to show you are presenting it.</p>
+<p><strong>🎙️ VOICEOVER (What to say):</strong> &gt; “Hello everyone!
+I’m Hudson, a Data Science student, and I’m incredibly excited to
+present the project I developed during my internship at Pinnacle Labs.
+&gt; &gt; My project is a Customer Support Intent Classifier. But rather
+than just building a basic python script, I decided to engineer a full,
+production-ready MLOps pipeline.”</p>
+<hr />
+<h2 id="scene-2-the-data-problem-015---045">🕒 Scene 2: The Data &amp;
+Problem (0:15 - 0:45)</h2>
+<p><strong>🎥 ACTION (What to do on screen):</strong> 1. Open <strong>VS
+Code</strong> (or your code editor). 2. Open the
+<code>notebooks/01_exploratory_data_analysis.ipynb</code> file. 3.
+Scroll down slowly to show the graphs and data analysis you did. 4.
+Switch to open <code>src/models/train_model.py</code> and highlight the
+XGBoost and TF-IDF code sections with your mouse.</p>
+<p><strong>🎙️ VOICEOVER (What to say):</strong> &gt; “The goal of this
+project was to automate customer support triage. During the Exploratory
+Data Analysis phase, I discovered a massive real-world problem: severe
+class imbalance. Basic queries like ‘password reset’ dominated 80% of
+the traffic, while critical issues like ‘refund requests’ were rare.
+&gt; &gt; To solve this, I built a custom preprocessing pipeline using
+TF-IDF feature extraction. Instead of deleting data, I used algorithmic
+Inverse Proportional Sample Weighting to force my XGBoost Classifier to
+penalize misclassifications on rare intents heavily. After rigorous
+hyperparameter tuning, the model stabilized at an 87% Macro
+F1-score.”</p>
+<hr />
+<h2 id="scene-3-the-live-demo-045---145">🕒 Scene 3: The Live Demo (0:45
+- 1:45)</h2>
+<p><strong>🎥 ACTION (What to do on screen):</strong> 1. Open your
+<strong>PowerShell Terminal</strong> at the bottom of VS Code. 2. Type
+<code>docker compose up -d</code> and hit Enter. Let the screen show the
+container starting up. 3. Once started, type
+<code>python chatbot_cli.py</code> and hit Enter to launch your
+interactive chat script. 4. Type exactly:
+<code>I forgot my password, how do I reset it?</code> and hit Enter.
+Wait for the <code>[PASSWORD_RESET]</code> response. 5. Next, type
+exactly: <code>Where is my tracking number?</code> and hit Enter. Wait
+for the <code>[SHIPPING_INQUIRY]</code> response.</p>
+<p><strong>🎙️ VOICEOVER (What to say):</strong> &gt; “But a model is
+useless if it’s stuck on a laptop. I deployed the XGBoost model by
+wrapping it in an asynchronous FastAPI server and containerizing it with
+Docker. Let’s see it live! &gt; &gt; By running my terminal client,
+which connects directly to the Docker container, I can type a standard
+support question. As you can see, the API instantly classifies it as a
+‘password reset’ or a ‘shipping inquiry’ intent in under 20
+milliseconds.”</p>
+<hr />
+<h2 id="scene-4-the-safety-guardrail-145---215">🕒 Scene 4: The Safety
+Guardrail (1:45 - 2:15)</h2>
+<p><strong>🎥 ACTION (What to do on screen):</strong> 1. Still in the
+<code>chatbot_cli.py</code> terminal, type a completely random question:
+<code>What is the weather in New York today?</code> and hit Enter. 2.
+Highlight the response with your mouse:
+<code>[HUMAN_AGENT] (Confidence: 18.2%)</code>. 3. Type
+<code>quit</code> to exit the script.</p>
+<p><strong>🎙️ VOICEOVER (What to say):</strong> &gt; “But here is the
+most important feature: the business safety guardrail. If I ask it an
+out-of-domain question about the weather, the model’s confidence drops.
+&gt; &gt; Because I programmed a strict 60% fallback threshold, the API
+refuses to guess and safely overrides the intent to route to a
+HUMAN_AGENT queue. This protects the company from automated AI
+hallucinations and ensures customers get the right help.”</p>
+<hr />
+<h2 id="scene-5-conclusion-215---230">🕒 Scene 5: Conclusion (2:15 -
+2:30)</h2>
+<p><strong>🎥 ACTION (What to do on screen):</strong> 1. Switch your
+browser back to your <strong>LinkedIn Profile</strong> or the
+<strong>Pinnacle Labs</strong> LinkedIn page.</p>
+<p><strong>🎙️ VOICEOVER (What to say):</strong> &gt; “Throughout this
+project, I learned that training a model is only 10% of the battle. This
+internship strengthened my understanding of CI/CD pipelines, Docker,
+statistical monitoring, and building AI that is safe for production.
+&gt; &gt; A massive thank you to my mentors at Pinnacle Labs for
+bridging the gap between Data Science and Software Engineering for me.
+Thank you for watching, and feel free to connect with me here on
+LinkedIn. Have a great day!”</p>

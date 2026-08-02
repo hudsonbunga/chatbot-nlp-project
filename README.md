@@ -149,6 +149,81 @@ Our workspace strictly follows the professional **Cookiecutter Data Science** sc
 
 ---
 
+## ⚡ Quick Start: How to Execute This Project
+
+Here is the complete step-by-step guide on how to execute and run this project, from launching the full MLOps pipeline to interacting with the chatbot client.
+
+### **Option 1: 🐳 Easiest & Fastest Way — Docker Compose (All-in-One)**
+
+If you have Docker Desktop running, you can spin up the complete API service, model registry, and dependencies in one containerized command:
+
+1. **Build and start the container in the background:**
+   ```bash
+   docker compose up -d --build
+   ```
+2. **Access the Web Services:**
+   - **Interactive API Documentation (Swagger UI):** Open `http://localhost:8000/docs` in your browser to test live inference requests.
+   - **Health Check Endpoint:** `http://localhost:8000/health`
+3. **Inspect Logs or Stop the Service:**
+   ```bash
+   docker compose logs -f
+   docker compose down
+   ```
+
+### **Option 2: 🐍 Run Locally with Python & Virtual Environment**
+
+If you prefer running directly on your host machine:
+
+#### **1. Activate Virtual Environment & Install Dependencies**
+```bash
+python -m venv venv
+source venv/bin/activate  # On Windows use: venv\Scripts\activate
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+#### **2. Seed the Dataset & Train the Model Assets**
+Run the master rebuild script to generate the synthetic dataset, execute preprocessing & feature engineering pipelines, train the XGBoost classifier, and register the model weights in SQLite:
+```bash
+python scratch/rebuild_all_assets.py
+```
+> [!TIP]
+> This generates/populates the model weights in `models/vault/` and updates `models/registry.db`.
+
+#### **3. Launch the FastAPI Backend Server**
+Start the production Uvicorn ASGI server:
+```bash
+uvicorn deployment.api.main:app --host 0.0.0.0 --port 8000 --reload
+```
+- The API is now live at `http://localhost:8000`.
+
+#### **4. Talk to the Chatbot Client (Interactive CLI)**
+Open a **new terminal window** (while Uvicorn is running) and launch the interactive chatbot client:
+```bash
+python chatbot_cli.py
+```
+- Type any customer support query (e.g., *"where is my order?"* or *"I need a refund"*) to get instant real-time intent predictions and confidence scores.
+
+### **Option 3: 🧪 Execute Specific MLOps Phase Runners & Tests**
+
+The codebase is organized into modular MLOps execution scripts located in the `notebooks/` directory. You can execute any phase individually from your terminal:
+
+| Phase / Task | Command | Description |
+| :--- | :--- | :--- |
+| **Full Unit/Integration Tests** | `pytest -v` | Runs the 10-assertion test suite in `tests/test_chatbot.py` |
+| **Exploratory Data Analysis** | `python notebooks/eda_runner.py` | Validates dataset health, missing values, and intent distributions |
+| **Preprocessing & Splits** | `python notebooks/preprocess_runner.py` | Creates stratified 80/20 splits and clean text tokens |
+| **Feature Engineering** | `python notebooks/feature_engineering_runner.py` | Builds custom TF-IDF + metadata feature vectors |
+| **Hyperparameter Tuning** | `python notebooks/hyperparameter_tuning_runner.py` | Runs Bayesian Optuna parameter search |
+| **Model Evaluation** | `python notebooks/evaluation_runner.py` | Computes test-set metrics and confusion matrices |
+| **Explainability (LIME)** | `python notebooks/explainability_runner.py` | Generates word-level local attribution values |
+| **Fairness & Bias Audit** | `python notebooks/fairness_runner.py` | Audits demographic parity and disparate impact ratios |
+| **Experiment Tracking** | `python notebooks/experiment_runner.py` | Compares multi-trial experiments in SQLite |
+| **Model Registry & DVC** | `python notebooks/versioning_runner.py` | Manages model releases and DVC tracking pointers |
+| **Drift Monitoring** | `python notebooks/monitoring_runner.py` | Simulates drift and computes KS-Test/PSI statistics |
+
+---
+
 ## 🚀 Installation & Local Setup Guide
 
 Follow these steps to configure your local system environment and spin up the chatbot API on your machine:
