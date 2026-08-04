@@ -1,10 +1,12 @@
-import logging
 import json
-from pathlib import Path
-from fastapi.testclient import TestClient
+import logging
 
 # Ensure workspace root is in sys.path
 import sys
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
 sys.path.append("/workspace")
 
 from deployment.api.main import app
@@ -135,8 +137,8 @@ def run_api_verification_suite():
                 
             logger.info(f"All 6 API integration test assertions passed successfully! Report logged to {report_path}")
             
-    except Exception as e:
-        logger.error(f"Critical testing suite failure: {str(e)}", exc_info=True)
+    except Exception:
+        logger.exception("Critical testing suite failure")
         sys.exit(1)
 
 

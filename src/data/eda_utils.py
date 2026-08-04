@@ -10,7 +10,8 @@ Includes:
 
 import logging
 from pathlib import Path
-from typing import Dict, Any, List, Optional
+from typing import Any
+
 import numpy as np
 import pandas as pd
 import plotly.express as px
@@ -104,7 +105,7 @@ def generate_synthetic_data(num_samples: int = 1200) -> pd.DataFrame:
         ]
     }
     
-    data: List[Dict[str, Any]] = []
+    data: list[dict[str, Any]] = []
     
     for i in range(num_samples):
         intent = np.random.choice(intents, p=probabilities)
@@ -154,7 +155,7 @@ class NLPEdaAnalyzer:
         if self.target_col not in self.df.columns:
             raise ValueError(f"Target column '{self.target_col}' not found in DataFrame.")
 
-    def analyze_basic_health(self) -> Dict[str, Any]:
+    def analyze_basic_health(self) -> dict[str, Any]:
         """
         Analyzes basic dataset statistics, including missing values and exact duplicates.
 
@@ -236,7 +237,7 @@ class NLPEdaAnalyzer:
         logger.info(f"Class imbalance checked. Imbalance ratio (Max/Min class): {imbalance_ratio:.2f}")
         return balance_df
 
-    def plot_class_distribution(self, save_path: Optional[Path] = None) -> go.Figure:
+    def plot_class_distribution(self, save_path: Path | None = None) -> go.Figure:
         """
         Generates an interactive bar chart of class distributions using Plotly.
 
@@ -278,7 +279,7 @@ class NLPEdaAnalyzer:
             
         return fig
 
-    def plot_text_metrics_distribution(self, save_path: Optional[Path] = None) -> go.Figure:
+    def plot_text_metrics_distribution(self, save_path: Path | None = None) -> go.Figure:
         """
         Plots histograms and box plots of engineered text metadata (word count and char count)
         stratified by intent to find length patterns and extreme outliers.
@@ -361,7 +362,7 @@ class NLPEdaAnalyzer:
         # Clean special chars, preserve spaces
         clean_texts = texts.str.replace(r"[^\w\s]", "", regex=True)
         
-        ngram_counts: Dict[str, int] = {}
+        ngram_counts: dict[str, int] = {}
         
         # Simple stop words lists for customer support context to clean top results
         stop_words = {
@@ -390,7 +391,7 @@ class NLPEdaAnalyzer:
         logger.info(f"Extracted top {top_k} N-grams (n={n}).")
         return ngram_df
 
-    def plot_top_ngrams(self, n: int = 1, top_k: int = 15, save_path: Optional[Path] = None) -> go.Figure:
+    def plot_top_ngrams(self, n: int = 1, top_k: int = 15, save_path: Path | None = None) -> go.Figure:
         """
         Plots a horizontal bar chart of the most frequent clean N-grams.
 

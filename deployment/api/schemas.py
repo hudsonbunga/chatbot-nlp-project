@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field, constr
-from typing import List
+
+from pydantic import BaseModel, Field
+
 
 class PredictionRequest(BaseModel):
     """
@@ -26,7 +27,7 @@ class BatchPredictionRequest(BaseModel):
     """
     Pydantic schema validating a batch list of text queries for high-throughput prediction.
     """
-    queries: List[PredictionRequest] = Field(
+    queries: list[PredictionRequest] = Field(
         ...,
         min_items=1,
         max_items=100,
@@ -37,7 +38,7 @@ class BatchPredictionResponse(BaseModel):
     """
     Pydantic schema defining the array response payload of batch predictions.
     """
-    predictions: List[PredictionResponse] = Field(..., description="A list of prediction response objects matching input query positions.")
+    predictions: list[PredictionResponse] = Field(..., description="A list of prediction response objects matching input query positions.")
 
 class HealthResponse(BaseModel):
     """

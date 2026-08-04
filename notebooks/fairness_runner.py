@@ -1,14 +1,18 @@
-import logging
 import json
-import pandas as pd
-import numpy as np
-from pathlib import Path
+import logging
 import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
 
 # Ensure workspace root is in sys.path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from src.models.fairness_audit import ModelFairnessAuditor, plot_fairness_disparities_png
+from src.models.fairness_audit import (
+    ModelFairnessAuditor,
+    plot_fairness_disparities_png,
+)
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")

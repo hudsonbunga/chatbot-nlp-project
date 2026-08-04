@@ -1,6 +1,7 @@
-import re
 import logging
-from typing import Dict, Any, List, Tuple
+import re
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
@@ -31,13 +32,13 @@ class TextPerturbationExplainer:
         self.keep_prob = keep_prob
         self.random_state = random_state
 
-    def _tokenize(self, text: str) -> List[str]:
+    def _tokenize(self, text: str) -> list[str]:
         """
         Splits text into words, preserving alphanumeric strings and hyphens.
         """
         return re.findall(r"\b\w+\b", text.lower())
 
-    def explain_instance(self, raw_text: str, target_class: str = None) -> Dict[str, Any]:
+    def explain_instance(self, raw_text: str, target_class: str | None = None) -> dict[str, Any]:
         """
         Generates local word attribution values for a single raw customer query.
         """
@@ -125,8 +126,8 @@ class TextPerturbationExplainer:
         # Normalize attributions to range [-1.0, 1.0] for consistent visual rendering
         max_abs = max(abs(val) for val in attributions.values()) if attributions else 0
         if max_abs > 0:
-            for token in attributions:
-                attributions[token] = attributions[token] / max_abs
+            for token, val in attributions.items():
+                attributions[token] = val / max_abs
 
         return {
             "raw_text": raw_text,

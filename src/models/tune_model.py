@@ -1,28 +1,27 @@
-import logging
-import time
 import json
+import logging
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from typing import Dict, Any, Tuple
 import yaml
-import sys
 
 # Ensure workspace is in sys.path
 sys.path.append(str(Path(__file__).resolve().parents[2]))
 
-from sklearn.preprocessing import LabelEncoder
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.pipeline import FeatureUnion, Pipeline
-from sklearn.compose import ColumnTransformer
-from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold
-from sklearn.utils.class_weight import compute_sample_weight
-from sklearn.metrics import classification_report, f1_score
-
 import xgboost as xgb
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import RandomizedSearchCV, StratifiedKFold
+from sklearn.pipeline import FeatureUnion, Pipeline
+from sklearn.preprocessing import LabelEncoder
+from sklearn.utils.class_weight import compute_sample_weight
 
-from src.features.preprocess import TextCleaner
 from src.features.build_features import TextMetadataExtractor
+from src.features.preprocess import TextCleaner
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -112,7 +111,7 @@ def run_hyperparameter_tuning(
     target_col: str = "intent",
     configs_dir: Path = Path("/workspace/configs"),
     reports_dir: Path = Path("/workspace/reports")
-) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     """
     Executes RandomizedSearchCV tuning over our XGBoost Model parameters using 
     hybrid TF-IDF and Syntactic metadata feature extraction pipelines.

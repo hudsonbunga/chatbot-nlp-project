@@ -1,6 +1,6 @@
 import logging
-import re
-from typing import Any, Dict, List, Union
+from typing import Any
+
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -74,7 +74,7 @@ class TextMetadataExtractor(BaseEstimator, TransformerMixin):
         features = self._extract_features(X)
         return self.scaler.transform(features)
 
-    def get_feature_names_out(self, input_features: Any = None) -> List[str]:
+    def get_feature_names_out(self, input_features: Any = None) -> list[str]:
         return [
             "char_count",
             "word_count",

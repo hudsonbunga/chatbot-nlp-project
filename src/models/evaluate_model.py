@@ -1,24 +1,24 @@
-import logging
 import json
+import logging
+from pathlib import Path
+from typing import Any
+
+import joblib
+import matplotlib
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from typing import Dict, Any, List
-import joblib
-
+import xgboost as xgb
 from sklearn.metrics import (
-    classification_report, 
-    accuracy_score, 
-    f1_score, 
-    precision_recall_curve, 
+    accuracy_score,
     auc,
+    classification_report,
+    confusion_matrix,
+    f1_score,
+    precision_recall_curve,
     roc_curve,
-    confusion_matrix
 )
 from sklearn.preprocessing import label_binarize
 
-import xgboost as xgb
-import matplotlib
 matplotlib.use('Agg')  # Configures headless execution for container servers
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -42,7 +42,7 @@ def load_model_and_pipeline(models_dir: Path = Path("models")) -> tuple:
     return feature_pipeline, label_encoder, model
 
 
-def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray, classes: List[str]) -> Dict[str, Any]:
+def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray, classes: list[str]) -> dict[str, Any]:
     """
     Computes macro, weighted, and per-class precision, recall, and F1-score.
     """
@@ -68,8 +68,8 @@ def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray, classes: List[str]) 
 def compute_roc_pr_auc(
     y_true: np.ndarray, 
     y_prob: np.ndarray, 
-    classes: List[str]
-) -> Dict[str, Any]:
+    classes: list[str]
+) -> dict[str, Any]:
     """
     Computes One-vs-Rest ROC-AUC and PR-AUC for each intent class.
     """
@@ -84,14 +84,14 @@ def compute_roc_pr_auc(
         try:
             fpr, tpr, _ = roc_curve(y_true_binarized[:, i], y_prob[:, i])
             roc_auc_scores[class_name] = float(auc(fpr, tpr))
-        except Exception:
+        except (ValueError, TypeError, IndexError):
             roc_auc_scores[class_name] = None
             
         # PR AUC
         try:
             precisions, recalls, _ = precision_recall_curve(y_true_binarized[:, i], y_prob[:, i])
             pr_auc_scores[class_name] = float(auc(recalls, precisions))
-        except Exception:
+        except (ValueError, TypeError, IndexError):
             pr_auc_scores[class_name] = None
             
     # Compute macro averages
@@ -109,7 +109,7 @@ def compute_roc_pr_auc(
 def plot_confusion_matrix_png(
     y_true: np.ndarray, 
     y_pred: np.ndarray, 
-    classes: List[str],
+    classes: list[str],
     save_path: Path
 ) -> None:
     """
@@ -155,7 +155,7 @@ def plot_confusion_matrix_png(
 def plot_multiclass_pr_curve_png(
     y_true: np.ndarray, 
     y_prob: np.ndarray, 
-    classes: List[str],
+    classes: list[str],
     save_path: Path
 ) -> None:
     """
@@ -189,8 +189,8 @@ def plot_multiclass_pr_curve_png(
 def perform_threshold_tuning(
     y_true: np.ndarray, 
     y_prob: np.ndarray, 
-    classes: List[str]
-) -> Dict[str, Any]:
+    classes: list[str]
+) -> dict[str, Any]:
     """
     Evaluates business KPIs (Deflection Rate, Escalation Rate, Deflection Accuracy)
     across a range of confidence thresholds to select the optimal Operating Point.
@@ -246,7 +246,7 @@ def run_evaluation_pipeline(
     test_df_path: Path = Path("data/processed/test_split.csv"),
     models_dir: Path = Path("models"),
     reports_dir: Path = Path("reports")
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Evaluates the model on the test split, outputs reports, and builds interactive metrics figures.
     """

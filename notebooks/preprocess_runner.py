@@ -1,13 +1,14 @@
 import logging
 import sys
 from pathlib import Path
-import pandas as pd
+
 import numpy as np
+import pandas as pd
 
 # Ensure root workspace is in the python path
 sys.path.append(str(Path.cwd()))
 
-from src.features.preprocess import split_and_stratify, build_and_save_pipeline
+from src.features.preprocess import build_and_save_pipeline, split_and_stratify
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -130,7 +131,7 @@ def main():
     )
     
     # 3. Fit pipeline on training set, transform test set, and serialize artifacts
-    pipeline, metadata = build_and_save_pipeline(
+    _pipeline, metadata = build_and_save_pipeline(
         train_df=train_df,
         test_df=test_df,
         text_col="text",

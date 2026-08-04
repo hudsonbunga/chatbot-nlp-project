@@ -1,11 +1,12 @@
 import logging
-import json
+from pathlib import Path
+from typing import Any
+
+import matplotlib
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from typing import Dict, Any, List, Tuple
-import scipy.stats as stats
-import matplotlib
+from scipy import stats
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -80,7 +81,7 @@ class CustomMLMonitor:
         production_predictions: np.ndarray,
         production_confidences: np.ndarray,
         baseline_confidences: np.ndarray
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Executes multi-dimensional drift diagnostics. Computes KS statistics for text structures
         and confidence degradation, and calculates target class PSI.
@@ -206,7 +207,7 @@ class CustomMLMonitor:
         prod_df["char_count"] = prod_df[self.text_col].astype(str).str.len()
 
         sns.set_theme(style="whitegrid")
-        fig, axes = plt.subplots(1, 2, figsize=(16, 6))
+        _fig, axes = plt.subplots(1, 2, figsize=(16, 6))
 
         # Panel A: Confidence Score Drift Analysis
         df_conf = pd.DataFrame({

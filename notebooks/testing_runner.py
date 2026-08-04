@@ -1,7 +1,7 @@
-import sys
-import unittest
 import json
+import sys
 import time
+import unittest
 from pathlib import Path
 
 # Ensure /workspace is in path
@@ -48,7 +48,7 @@ def run_test_suite_and_save_summary():
     with open(output_path, "w") as f:
         json.dump(summary, f, indent=4)
         
-    print(f"\nPhase 13 tests completed programmatically!")
+    print("\nPhase 13 tests completed programmatically!")
     print(f"Tests Run: {result.testsRun}, Failures: {len(result.failures)}, Errors: {len(result.errors)}")
     print(f"Test summary written to: {output_path}")
 

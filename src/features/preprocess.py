@@ -1,14 +1,15 @@
-import re
 import logging
-from typing import Dict, Any, Tuple, Union
-import pandas as pd
-import numpy as np
-from sklearn.base import BaseEstimator, TransformerMixin
-from sklearn.model_selection import train_test_split
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.pipeline import Pipeline
-import joblib
+import re
 from pathlib import Path
+from typing import Any
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -54,7 +55,7 @@ class TextCleaner(BaseEstimator, TransformerMixin):
         
         return text
 
-    def transform(self, X: Union[pd.DataFrame, pd.Series, list, np.ndarray]) -> Union[pd.DataFrame, pd.Series, list, np.ndarray]:
+    def transform(self, X: pd.DataFrame | pd.Series | list | np.ndarray) -> pd.DataFrame | pd.Series | list | np.ndarray:
         """
         Transforms the input text data by applying custom cleaning logic.
         Supports pd.DataFrame, pd.Series, list, and np.ndarray.
@@ -90,7 +91,7 @@ def split_and_stratify(
     target_col: str, 
     test_size: float = 0.2, 
     random_state: int = 42
-) -> Tuple[pd.DataFrame, pd.DataFrame]:
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     Safely splits the dataset into train and test splits using stratification on the target label
     to guarantee representation of rare intents across both folds and prevent data leakage.
@@ -126,7 +127,7 @@ def build_and_save_pipeline(
     target_col: str,
     output_dir: Path,
     model_dir: Path
-) -> Tuple[Pipeline, Dict[str, Any]]:
+) -> tuple[Pipeline, dict[str, Any]]:
     """
     Assembles a Scikit-Learn Pipeline, fits it strictly on the training set,
     transforms both sets, saves the processed arrays and serializes the pipeline.

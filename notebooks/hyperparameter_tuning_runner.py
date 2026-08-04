@@ -1,12 +1,13 @@
-import os
 import sys
 from pathlib import Path
+
 import pandas as pd
 
 # Add root folder to sys.path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from src.models.tune_model import generate_synthetic_data, run_hyperparameter_tuning
+
 
 def main():
     print("Executing Phase 7 Hyperparameter Tuning Runner...")

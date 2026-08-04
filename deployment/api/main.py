@@ -1,33 +1,29 @@
 import logging
-import time
-from datetime import datetime
-from contextlib import asynccontextmanager
-from pathlib import Path
-from typing import Dict, Any, List
-
-import numpy as np
-import pandas as pd
-import joblib
-from scipy.sparse import issparse
-import xgboost as xgb
-
-from fastapi import FastAPI, HTTPException, status
-from fastapi.middleware.cors import CORSMiddleware
 
 # Ensure workspace root is in sys.path
 import sys
+import time
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+
+import joblib
+import numpy as np
+import pandas as pd
+import xgboost as xgb
+from fastapi import FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
+from scipy.sparse import issparse
+
 sys.path.append("/workspace")
 
-from src.features.preprocess import TextCleaner
-from src.features.build_features import TextMetadataExtractor
-from src.models.register_model import LocalModelRegistry
 from deployment.api.schemas import (
-    PredictionRequest, 
-    PredictionResponse, 
-    BatchPredictionRequest, 
-    BatchPredictionResponse, 
-    HealthResponse
+    BatchPredictionRequest,
+    BatchPredictionResponse,
+    HealthResponse,
+    PredictionRequest,
+    PredictionResponse,
 )
+from src.models.register_model import LocalModelRegistry
 
 # Configure logging
 logging.basicConfig(
@@ -72,14 +68,14 @@ async def lifespan(app: FastAPI):
         app.state.label_encoder = label_encoder
         app.state.model = xgb_model
         app.state.model_version = prod_meta["version"]
-        app.state.loaded_at = datetime.utcnow().isoformat()
+        app.state.loaded_at = datetime.now(timezone.utc).isoformat()
         
         logger.info(f"Model assets for version {prod_meta['version']} successfully loaded into memory cache.")
         yield
         
     except Exception as e:
-        logger.critical(f"Unhandled exception during server boot lifecycle: {str(e)}", exc_info=True)
-        raise e
+        logger.critical(f"Unhandled exception during server boot lifecycle: {e!s}", exc_info=True)
+        raise
     finally:
         logger.info("API Lifespan teardown initiated. Releasing memory caches...")
         if hasattr(app.state, "pipeline"):
@@ -215,15 +211,15 @@ async def predict_intent(request: PredictionRequest):
         return PredictionResponse(
             intent=predicted_intent,
             confidence=confidence,
-            timestamp=datetime.utcnow().isoformat() + "Z",
+            timestamp=datetime.now(timezone.utc).isoformat(),
             model_version=model_version
         )
         
     except Exception as e:
-        logger.error(f"Prediction route processing failure: {str(e)}", exc_info=True)
+        logger.exception("Prediction route processing failure")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Internal inference failure: {str(e)}"
+            detail=f"Internal inference failure: {e!s}"
         )
 
 
@@ -281,7 +277,7 @@ async def predict_intent_batch(request: BatchPredictionRequest):
                 PredictionResponse(
                     intent=predicted_intent,
                     confidence=confidence,
-                    timestamp=datetime.utcnow().isoformat() + "Z",
+                    timestamp=datetime.now(timezone.utc).isoformat(),
                     model_version=model_version
                 )
             )
@@ -294,10 +290,10 @@ async def predict_intent_batch(request: BatchPredictionRequest):
         return BatchPredictionResponse(predictions=responses)
         
     except Exception as e:
-        logger.error(f"Batch prediction processing failure: {str(e)}", exc_info=True)
+        logger.exception("Batch prediction processing failure")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Batch inference failure: {str(e)}"
+            detail=f"Batch inference failure: {e!s}"
         )
 
 

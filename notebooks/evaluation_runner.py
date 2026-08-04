@@ -1,5 +1,5 @@
 import logging
-from pathlib import Path
+
 from src.models.evaluate_model import run_evaluation_pipeline
 
 # Configure logging

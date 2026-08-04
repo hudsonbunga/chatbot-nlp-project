@@ -1,18 +1,15 @@
 import logging
-import json
-import numpy as np
-import pandas as pd
 from pathlib import Path
-from typing import Dict, Any, List, Tuple
-import joblib
+from typing import Any
 
 import matplotlib
+import numpy as np
+import pandas as pd
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import seaborn as sns
-
-from sklearn.metrics import accuracy_score, recall_score, precision_score, f1_score
-import xgboost as xgb
+from sklearn.metrics import accuracy_score, f1_score, recall_score
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -37,7 +34,7 @@ class ModelFairnessAuditor:
         text_col: str, 
         target_col: str, 
         sensitive_col: str
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Performs a comprehensive multi-group fairness audit across a designated sensitive slice.
         """
@@ -123,7 +120,7 @@ class ModelFairnessAuditor:
         }
 
 
-def plot_fairness_disparities_png(audit_summary: Dict[str, Any], save_path: Path) -> None:
+def plot_fairness_disparities_png(audit_summary: dict[str, Any], save_path: Path) -> None:
     """
     Plots a professional vertical comparison of accuracy and macro-f1 across subgroups to show bias or parity.
     """

@@ -1,16 +1,16 @@
 import sys
 import unittest
-from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
-import joblib
 import xgboost as xgb
 
 # Ensure /workspace is in PYTHONPATH
 sys.path.append("/workspace")
 
-from src.features.preprocess import TextCleaner
 from src.features.build_features import TextMetadataExtractor
+from src.features.preprocess import TextCleaner
 from src.models.register_model import LocalModelRegistry
 
 
@@ -159,7 +159,7 @@ class TestModelBehavioralDirectional(unittest.TestCase):
         yield lower prediction confidences, which we can route to fallbacks.
         """
         # Testing a generic short string that doesn't fit standard support templates
-        label, conf = self._predict_intent_with_confidence("apple orange juice")
+        _label, conf = self._predict_intent_with_confidence("apple orange juice")
         # In a real API, if confidence < 0.60, we change intent to escalate_to_agent.
         # Here we just verify that it doesn't trigger 100% confidence.
         self.assertLess(conf, 0.95)

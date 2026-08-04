@@ -1,23 +1,22 @@
 import logging
 import time
+from pathlib import Path
+from typing import Any
+
+import joblib
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from typing import Dict, Any, Tuple
-import joblib
-
-from sklearn.preprocessing import LabelEncoder
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.pipeline import FeatureUnion, Pipeline
-from sklearn.compose import ColumnTransformer
-from sklearn.model_selection import train_test_split
-from sklearn.utils.class_weight import compute_sample_weight
-from sklearn.metrics import classification_report, accuracy_score, f1_score
-
 import xgboost as xgb
+from sklearn.compose import ColumnTransformer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics import accuracy_score, classification_report, f1_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import FeatureUnion, Pipeline
+from sklearn.preprocessing import LabelEncoder
+from sklearn.utils.class_weight import compute_sample_weight
 
-from src.features.preprocess import TextCleaner
 from src.features.build_features import TextMetadataExtractor
+from src.features.preprocess import TextCleaner
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -126,7 +125,7 @@ def train_intent_classifier(
     target_col: str = "intent",
     models_dir: Path = Path("/workspace/models"),
     reports_dir: Path = Path("/workspace/reports")
-) -> Tuple[xgb.XGBClassifier, Dict[str, Any]]:
+) -> tuple[xgb.XGBClassifier, dict[str, Any]]:
     """
     Trains a production-grade, class-balanced XGBoost intent classifier using dense hybrid feature pipelines.
     """
