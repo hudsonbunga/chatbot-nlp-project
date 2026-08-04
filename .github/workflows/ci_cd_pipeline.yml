@@ -77,7 +77,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Docker Buildx
-        uses: actions/class/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v3
         continue-on-error: true
 
       - name: Log in to GitHub Container Registry (GHCR)
