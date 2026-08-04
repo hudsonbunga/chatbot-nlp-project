@@ -11,19 +11,19 @@ logger = logging.getLogger(__name__)
 
 class TextPerturbationExplainer:
     """
-    A lightweight, zero-dependency, local perturbation-based text explainer 
-    engineered to replicate the LIME (Local Interpretable Model-agnostic Explanations) 
+    A lightweight, zero-dependency, local perturbation-based text explainer
+    engineered to replicate the LIME (Local Interpretable Model-agnostic Explanations)
     mathematical framework for our hybrid NLP pipeline.
     """
 
     def __init__(
-        self, 
-        feature_pipeline: Any, 
-        label_encoder: Any, 
-        model: Any, 
+        self,
+        feature_pipeline: Any,
+        label_encoder: Any,
+        model: Any,
         num_perturbations: int = 400,
         keep_prob: float = 0.7,
-        random_state: int = 42
+        random_state: int = 42,
     ):
         self.feature_pipeline = feature_pipeline
         self.label_encoder = label_encoder
@@ -38,16 +38,22 @@ class TextPerturbationExplainer:
         """
         return re.findall(r"\b\w+\b", text.lower())
 
-    def explain_instance(self, raw_text: str, target_class: str | None = None) -> dict[str, Any]:
+    def explain_instance(
+        self, raw_text: str, target_class: str | None = None
+    ) -> dict[str, Any]:
         """
         Generates local word attribution values for a single raw customer query.
         """
         # Tokenize raw text
         tokens = self._tokenize(raw_text)
         num_tokens = len(tokens)
-        
+
         if num_tokens == 0:
-            return {"raw_text": raw_text, "attributions": {}, "predicted_class": "unknown"}
+            return {
+                "raw_text": raw_text,
+                "attributions": {},
+                "predicted_class": "unknown",
+            }
 
         # Transform raw text to get original prediction
         # ColumnTransformer expects a DataFrame with text column 'text'
@@ -72,7 +78,7 @@ class TextPerturbationExplainer:
                 "predicted_class": predicted_class,
                 "target_class": target_class,
                 "prediction_confidence": pred_confidence,
-                "attributions": {tokens[0]: 1.0}
+                "attributions": {tokens[0]: 1.0},
             }
 
         # Seed random state
@@ -81,13 +87,17 @@ class TextPerturbationExplainer:
         # Step 1: Generate binary perturbations matrix
         # Shape: (num_perturbations, num_tokens)
         # 1 means word is kept, 0 means masked
-        perturb_matrix = rng.binomial(1, self.keep_prob, size=(self.num_perturbations, num_tokens))
+        perturb_matrix = rng.binomial(
+            1, self.keep_prob, size=(self.num_perturbations, num_tokens)
+        )
         # Force the first row to be all 1s (representing original raw text)
         perturb_matrix[0, :] = 1
 
         perturbed_texts = []
         for i in range(self.num_perturbations):
-            p_tokens = [tokens[j] for j in range(num_tokens) if perturb_matrix[i, j] == 1]
+            p_tokens = [
+                tokens[j] for j in range(num_tokens) if perturb_matrix[i, j] == 1
+            ]
             # Handle empty perturbation with a placeholder
             perturbed_texts.append(" ".join(p_tokens) if p_tokens else " ")
 
@@ -95,7 +105,7 @@ class TextPerturbationExplainer:
         df_perturbed = pd.DataFrame({"text": perturbed_texts})
         X_perturbed_feat = self.feature_pipeline.transform(df_perturbed)
         y_perturbed_prob = self.model.predict_proba(X_perturbed_feat)
-        
+
         # Target variable is the probability of the chosen target_class
         y_regression = y_perturbed_prob[:, target_idx]
 
@@ -134,5 +144,5 @@ class TextPerturbationExplainer:
             "predicted_class": predicted_class,
             "target_class": target_class,
             "prediction_confidence": pred_confidence,
-            "attributions": attributions
+            "attributions": attributions,
         }

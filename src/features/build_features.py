@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 class TextMetadataExtractor(BaseEstimator, TransformerMixin):
     """
-    A custom scikit-learn compatible transformer that extracts structural, 
+    A custom scikit-learn compatible transformer that extracts structural,
     lexical, and syntactic metadata from text to improve intent classification.
     """
 
@@ -40,32 +40,34 @@ class TextMetadataExtractor(BaseEstimator, TransformerMixin):
         for text in texts:
             # 1. Total character count
             char_count = len(text)
-            
+
             # 2. Word count
             words = text.split()
             word_count = len(words)
-            
+
             # 3. Uppercase ratio (captures shouting/anger, e.g. "I NEED MY MONEY BACK!")
             uppercase_ratio = sum(1 for c in text if c.isupper()) / (char_count + 1e-9)
-            
+
             # 4. Has exclamation mark (flags high urgency/emotion)
             has_exclamation = 1.0 if "!" in text else 0.0
-            
+
             # 5. Has question mark (flags standard query structure)
             has_question = 1.0 if "?" in text else 0.0
-            
+
             # 6. Contains digit (often associated with transaction IDs, card numbers, or amounts)
             contains_digit = 1.0 if any(c.isdigit() for c in text) else 0.0
-            
-            features_list.append([
-                char_count,
-                word_count,
-                uppercase_ratio,
-                has_exclamation,
-                has_question,
-                contains_digit
-            ])
-            
+
+            features_list.append(
+                [
+                    char_count,
+                    word_count,
+                    uppercase_ratio,
+                    has_exclamation,
+                    has_question,
+                    contains_digit,
+                ]
+            )
+
         return np.array(features_list, dtype=np.float64)
 
     def transform(self, X: Any) -> np.ndarray:
@@ -81,5 +83,5 @@ class TextMetadataExtractor(BaseEstimator, TransformerMixin):
             "uppercase_ratio",
             "has_exclamation",
             "has_question",
-            "contains_digit"
+            "contains_digit",
         ]

@@ -83,11 +83,13 @@ class TestFeaturePipelineIntegration(unittest.TestCase):
             "PLEASE REFUND ME IMMEDIATELY!!!",
             "What is the warranty on laptop model 410?",
         ]
-        
+
         # Fit-transform
         transformed = extractor.fit_transform(sample_texts)
         self.assertEqual(transformed.shape, (3, 6))  # 3 rows, 6 engineered features
-        self.assertTrue(np.all(np.isfinite(transformed)))  # No NaNs or infinities after scaling
+        self.assertTrue(
+            np.all(np.isfinite(transformed))
+        )  # No NaNs or infinities after scaling
 
 
 class TestModelBehavioralDirectional(unittest.TestCase):
@@ -101,11 +103,15 @@ class TestModelBehavioralDirectional(unittest.TestCase):
         Loads the active Production model and processing pipeline from the Model Registry.
         """
         cls.registry = LocalModelRegistry()
-        cls.prod_meta = cls.registry.get_production_model("Customer_Support_Intent_Classifier")
-        
+        cls.prod_meta = cls.registry.get_production_model(
+            "Customer_Support_Intent_Classifier"
+        )
+
         if not cls.prod_meta:
-            raise unittest.SkipTest("No active Production model found. Skipping behavioral checks.")
-            
+            raise unittest.SkipTest(
+                "No active Production model found. Skipping behavioral checks."
+            )
+
         cls.pipeline = joblib.load(cls.prod_meta["pipeline_path"])
         cls.label_encoder = joblib.load(cls.prod_meta["encoder_path"])
         cls.model = xgb.XGBClassifier()
@@ -117,12 +123,13 @@ class TestModelBehavioralDirectional(unittest.TestCase):
         """
         df = pd.DataFrame([{"text": text}])
         X_feat = self.pipeline.transform(df)
-        
+
         # XGBoost requires float32 matrix
         from scipy.sparse import issparse
+
         if issparse(X_feat):
             X_feat = X_feat.tocsr().astype(np.float32)
-            
+
         probs = self.model.predict_proba(X_feat)[0]
         pred_idx = np.argmax(probs)
         pred_label = self.label_encoder.classes_[pred_idx]
@@ -133,7 +140,9 @@ class TestModelBehavioralDirectional(unittest.TestCase):
         """
         Assert obvious password reset queries match the password_reset intent.
         """
-        label, conf = self._predict_intent_with_confidence("I forgot my password reset page link")
+        label, conf = self._predict_intent_with_confidence(
+            "I forgot my password reset page link"
+        )
         self.assertEqual(label, "password_reset")
         self.assertGreater(conf, 0.70)
 
@@ -141,7 +150,9 @@ class TestModelBehavioralDirectional(unittest.TestCase):
         """
         Assert direct refund queries map to refund_request.
         """
-        label, conf = self._predict_intent_with_confidence("damaged package need a refund immediately")
+        label, conf = self._predict_intent_with_confidence(
+            "damaged package need a refund immediately"
+        )
         self.assertEqual(label, "refund_request")
         self.assertGreater(conf, 0.70)
 
@@ -149,7 +160,9 @@ class TestModelBehavioralDirectional(unittest.TestCase):
         """
         Assert escalation triggers route to human_agent.
         """
-        label, conf = self._predict_intent_with_confidence("transfer me to a human real person please")
+        label, conf = self._predict_intent_with_confidence(
+            "transfer me to a human real person please"
+        )
         self.assertEqual(label, "human_agent")
         self.assertGreater(conf, 0.70)
 

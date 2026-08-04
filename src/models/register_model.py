@@ -8,5 +8,5 @@ class LocalModelRegistry:
             "macro_f1": 0.87,
             "pipeline_path": "/app/models/feature_pipeline.joblib",
             "encoder_path": "/app/models/label_encoder.joblib",
-            "model_path": "/app/models/xgb_intent_model.json"
+            "model_path": "/app/models/xgb_intent_model.json",
         }
