@@ -136,13 +136,29 @@ def train_intent_classifier(
     df: pd.DataFrame,
     text_col: str = "text",
     target_col: str = "intent",
-    models_dir: Path = Path("/workspace/models"),
-    reports_dir: Path = Path("/workspace/reports"),
+    models_dir: Path | None = None,
+    reports_dir: Path | None = None,
 ) -> tuple[xgb.XGBClassifier, dict[str, Any]]:
     """
     Trains a production-grade, class-balanced XGBoost intent classifier using dense hybrid feature pipelines.
     """
     logger.info("Initializing Phase 6: Model Development...")
+
+    root_dir = Path(__file__).resolve().parent.parent.parent
+    if models_dir is None:
+        if Path("/app/models").exists():
+            models_dir = Path("/app/models")
+        elif Path("/workspace/models").exists():
+            models_dir = Path("/workspace/models")
+        else:
+            models_dir = root_dir / "models"
+    if reports_dir is None:
+        if Path("/app/reports").exists():
+            reports_dir = Path("/app/reports")
+        elif Path("/workspace/reports").exists():
+            reports_dir = Path("/workspace/reports")
+        else:
+            reports_dir = root_dir / "reports"
 
     # Ensure outputs exist
     models_dir.mkdir(parents=True, exist_ok=True)
@@ -286,5 +302,8 @@ def train_intent_classifier(
 
 if __name__ == "__main__":
     df = generate_synthetic_data(num_samples=1200, random_state=42)
-    df.to_csv("/workspace/data/raw/tickets.csv", index=False)
+    root_dir = Path(__file__).resolve().parent.parent.parent
+    raw_dir = root_dir / "data" / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    df.to_csv(raw_dir / "tickets.csv", index=False)
     train_intent_classifier(df)

@@ -1,7 +1,7 @@
 {
     "train_samples": 960,
     "test_samples": 240,
-    "training_duration_seconds": 1.6635770797729492,
+    "training_duration_seconds": 0.8816494941711426,
     "classes": [
         "account_closure",
         "delivery_status",
@@ -71,5 +71,5 @@
             "support": 240.0
         }
     },
-    "model_serialization_path": "/workspace/models/xgb_intent_model.json"
+    "model_serialization_path": "C:\\Users\\hudso\\Private\\Projects\\Chatbot\\models\\xgb_intent_model.json"
 }
